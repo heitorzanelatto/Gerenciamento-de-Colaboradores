@@ -1,0 +1,49 @@
+body {
+  font-size: 14px;
+}
+
+.card-resumo {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 0 0.5rem rgba(0,0,0,.05);
+}
+
+.card-resumo span {
+  font-size: 13px;
+  color: #6c757d;
+}
+
+.card-resumo h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.badge-ativo {
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border-radius: 20px;
+  padding: 5px 10px;
+}
+
+.badge-inativo {
+  background-color: #f8d7da;
+  color: #842029;
+  border-radius: 20px;
+  padding: 5px 10px;
+}
+
+.btn-icon {
+  border: none;
+  background: transparent;
+  padding: 4px;
+}
+
+.btn-icon i {
+  font-size: 16px;
+}
+
+.btn-icon.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

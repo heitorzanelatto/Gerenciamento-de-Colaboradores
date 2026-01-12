@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>SGC - Sistema de Gerenciamento de Colaboradores</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- CSS Custom -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light">
+
+<!-- HEADER -->
+<nav class="navbar navbar-dark bg-primary px-4">
+  <div class="d-flex align-items-center gap-2 text-white">
+    <i class="bi bi-people-fill fs-4"></i>
+    <div>
+      <strong>SGC</strong><br>
+      <small>Sistema de Gerenciamento de Colaboradores</small>
+    </div>
+  </div>
+  <small class="text-white-50">quinta-feira, 8 de janeiro de 2026</small>
+</nav>
+
+<div class="container-fluid mt-4 px-4">
+
+  <!-- CARDS RESUMO -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card-resumo">
+        <span>Total</span>
+        <h3 id="totalColaboradores">0</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card-resumo">
+        <span>Ativos</span>
+        <h3 id="ativosColaboradores">0</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card-resumo">
+        <span>Inativos</span>
+        <h3 id="inativosColaboradores">0</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card-resumo">
+        <span>Média Salarial</span>
+        <h3 id="mediaSalarial">R$ 0,00</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÍTULO + FILTROS -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h5 class="mb-0">Colaboradores</h5>
+      <small class="text-muted" id="contadorRegistros">0 registros encontrados</small>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button id="btnTodos" class="btn btn-primary btn-sm">Todos</button>
+      <button id="btnAtivos" class="btn btn-outline-primary btn-sm">Ativos</button>
+      <button id="btnInativos" class="btn btn-outline-primary btn-sm">Inativos</button>
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalCadastro">
+        <i class="bi bi-plus"></i> Cadastrar Colaborador
+      </button>
+    </div>
+  </div>
+
+  <!-- TABELA -->
+  <div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Nome Completo</th>
+          <th>RE</th>
+          <th>Cargo</th>
+          <th>Empresa</th>
+          <th>Salário Atual</th>
+          <th>Salário Anterior</th>
+          <th>Status</th>
+          <th class="text-center">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tabela_colaboradores"></tbody>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>
+<!-- ===================================================
+     MODAL — CADASTRO
+=================================================== -->
+<div class="modal fade" id="modalCadastro" tabindex="-1">
+  <div class="modal-dialog">
+    <form id="formCadastro" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cadastrar Colaborador</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input id="cad_nome" class="form-control mb-2" placeholder="Nome" required>
+        <input id="cad_re" class="form-control mb-2" placeholder="RE" required>
+        <input id="cad_empresa" class="form-control mb-2" placeholder="Empresa" required>
+        <input id="cad_cargo" class="form-control mb-2" placeholder="Cargo" required>
+        <input id="cad_salario" type="number" class="form-control mb-2" placeholder="Salário" required>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================================================
+     MODAL — EDITAR
+=================================================== -->
+<div class="modal fade" id="modalColaborador" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Editar Colaborador</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit_id">
+        <input id="edit_nome" class="form-control mb-2" placeholder="Nome">
+        <input id="edit_re" class="form-control mb-2" placeholder="RE">
+        <input id="edit_empresa" class="form-control mb-2" placeholder="Empresa">
+        <input id="edit_cargo" class="form-control mb-2" placeholder="Cargo">
+        <input id="edit_salario" type="number" class="form-control mb-2" placeholder="Salário">
+
+        <h6 class="mt-3">Histórico de Status</h6>
+        <table class="table table-sm table-bordered">
+          <thead class="table-light">
+            <tr>
+              <th>Ação Realizada</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="tabela_historico_status"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="salvarEdicao()">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     MODAL — REAJUSTE SALARIAL
+=================================================== -->
+<div class="modal fade" id="modalReajuste" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Reajuste Salarial</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="reajuste_id">
+        <div class="mb-2">
+          <label>Salário Atual</label>
+          <input id="reajuste_atual" class="form-control" disabled>
+        </div>
+        <div class="mb-2">
+          <label>Percentual de Aumento (%)</label>
+          <input id="reajuste_percentual" type="number" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label>Bônus (R$) <small class="text-muted">(obrigatório se salário &lt; 1500)</small></label>
+          <input id="reajuste_bonus" type="number" class="form-control">
+        </div>
+
+        <h6>Histórico de Reajustes</h6>
+        <table class="table table-sm table-bordered mt-2">
+          <thead class="table-light">
+            <tr>
+              <th>Data</th>
+              <th>Alteração</th>
+            </tr>
+          </thead>
+          <tbody id="tabela_historico_reajustes"></tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success" onclick="salvarReajuste()">Aplicar Reajuste</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- MAIN JS -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
